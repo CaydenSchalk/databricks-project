@@ -1,0 +1,2 @@
+cores,late_rows,gold_windows_touched,apply_s,replay_s,gold_delta_amount,batch_valid_amount,gold_delta_txn,replay_noop,invariants_ok,worst_case_delay_min
+4,60000,24669,19.4,9.5,10033702.96,10033702.96,60000,True,True,10.3

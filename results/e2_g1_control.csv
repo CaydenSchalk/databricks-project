@@ -1,0 +1,4 @@
+mode,cores,trial,rows,bronze_rows,shuffle_partitions,dim_s,bronze_s,silver_s,gold_s,total_s,num_tasks,executor_run_s,loadavg_before,pinned_cpus,jvm_opts,timestamp
+weak,1,1,1275000,1299721,64,0.599,7.418,33.587,4.546,46.15,407,35.31,4.16,16-16,-XX:+UseG1GC,2026-11-29T01:03:46
+weak,1,2,1275000,1299721,64,0.487,5.439,27.831,4.278,38.035,407,29.04,3.03,16-16,-XX:+UseG1GC,2026-11-29T01:04:28
+weak,1,3,1275000,1299721,64,0.448,4.665,25.455,3.614,34.183,407,25.71,2.58,16-16,-XX:+UseG1GC,2026-11-29T01:05:07

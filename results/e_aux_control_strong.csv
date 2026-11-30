@@ -1,0 +1,4 @@
+mode,cores,trial,rows,bronze_rows,shuffle_partitions,dim_s,bronze_s,silver_s,gold_s,total_s,num_tasks,executor_run_s,loadavg_before,pinned_cpus,jvm_opts,timestamp
+strong,1,1,10200000,10400140,64,0.308,29.488,104.173,6.626,140.595,416,133.89,3.83,16-17,,2026-11-29T01:11:16
+strong,1,2,10200000,10400140,64,0.264,28.949,102.454,6.818,138.485,416,132.34,2.88,16-17,,2026-11-29T01:13:38
+strong,1,3,10200000,10400140,64,0.243,29.361,101.956,6.461,138.02,416,131.92,2.34,16-17,,2026-11-29T01:16:01

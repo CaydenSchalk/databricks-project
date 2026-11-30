@@ -1,0 +1,221 @@
+{
+  "assumptions": {
+    "open_hours_per_day": 14,
+    "avg_load_fraction_of_peak": 0.4,
+    "holiday_burst_days_per_year": 30,
+    "card_share_of_sales": 0.7,
+    "card_event_kb": 1.0,
+    "sensor_event_kb": 0.5,
+    "employees_per_store": 60,
+    "workforce_events_per_employee_day": 4,
+    "workforce_peak_to_avg": 5,
+    "workforce_burst_x": 2,
+    "workforce_event_kb": 0.5,
+    "vendor_share_of_pos_sales": 0.1,
+    "vendor_event_kb": 2.0,
+    "products": 100000,
+    "product_row_kb": 1.0,
+    "parquet_compression_ratio": 4.0,
+    "kafka_partition_mb_s": 1.0,
+    "kafka_partition_events_s": 1000,
+    "kafka_headroom": 2.0,
+    "hot_store_factor": 20,
+    "serial_fraction_pred": 0.03
+  },
+  "sources": [
+    {
+      "source": "POS sales",
+      "key": "store_id",
+      "peak_eps": 100.0,
+      "burst_eps": 1000.0,
+      "kb": 4.0,
+      "note": "500x12 registers x 60/h; 8 line items per event",
+      "peak_mb_s": 0.4,
+      "burst_mb_s": 4.0,
+      "tb_year_at_peak": 7.3584,
+      "tb_year_at_burst": 73.584,
+      "tb_year_realistic_raw": 4.10976,
+      "tb_year_realistic_delta": 1.02744
+    },
+    {
+      "source": "Card authorizations",
+      "key": "card_token",
+      "peak_eps": 70.0,
+      "burst_eps": 700.0,
+      "kb": 1.0,
+      "note": "1 auth per card sale (70% card)",
+      "peak_mb_s": 0.07,
+      "burst_mb_s": 0.7,
+      "tb_year_at_peak": 1.28772,
+      "tb_year_at_burst": 12.8772,
+      "tb_year_realistic_raw": 0.719208,
+      "tb_year_realistic_delta": 0.179802
+    },
+    {
+      "source": "Traffic sensors",
+      "key": "store_id",
+      "peak_eps": 200.0,
+      "burst_eps": 200.0,
+      "kb": 0.5,
+      "note": "fixed 10 s cadence: burst raises counts, not readings (replays add backlog, see Part 4)",
+      "peak_mb_s": 0.1,
+      "burst_mb_s": 0.1,
+      "tb_year_at_peak": 1.8396,
+      "tb_year_at_burst": 1.8396,
+      "tb_year_realistic_raw": 0.73584,
+      "tb_year_realistic_delta": 0.18396
+    },
+    {
+      "source": "Workforce",
+      "key": "store_id",
+      "peak_eps": 11.904761904761905,
+      "burst_eps": 23.80952380952381,
+      "kb": 0.5,
+      "note": "60 staff/store x 4 events/day, 5x concentrated at shift change",
+      "peak_mb_s": 0.005952380952380953,
+      "burst_mb_s": 0.011904761904761906,
+      "tb_year_at_peak": 0.1095,
+      "tb_year_at_burst": 0.219,
+      "tb_year_realistic_raw": 0.04572857142857143,
+      "tb_year_realistic_delta": 0.011432142857142858
+    },
+    {
+      "source": "Vendor feed",
+      "key": "store_id",
+      "peak_eps": 10.0,
+      "burst_eps": 100.0,
+      "kb": 2.0,
+      "note": "settled marketplace sales, up to 2 h late",
+      "peak_mb_s": 0.02,
+      "burst_mb_s": 0.2,
+      "tb_year_at_peak": 0.36792,
+      "tb_year_at_burst": 3.6792000000000002,
+      "tb_year_realistic_raw": 0.205488,
+      "tb_year_realistic_delta": 0.051372
+    }
+  ],
+  "totals": {
+    "peak_eps": 391.9047619047619,
+    "burst_eps": 2023.8095238095239,
+    "peak_mb_s": 0.595952380952381,
+    "burst_mb_s": 5.011904761904762,
+    "tb_year_at_peak": 10.96314,
+    "tb_year_at_burst": 92.199,
+    "tb_year_realistic_raw": 5.816024571428571,
+    "tb_year_realistic_delta": 1.4540061428571427
+  },
+  "retention_tb_delta": 2.9080122857142854,
+  "reference": {
+    "stores_mb": 0.5,
+    "products_mb": 100.0,
+    "staffing_plan_mb": 67.2,
+    "note": "all < 200 MB -> broadcastable to every executor (Part 4 joins)"
+  },
+  "kafka": [
+    {
+      "source": "POS sales",
+      "key": "store_id",
+      "burst_need": 8.0,
+      "partitions": 24,
+      "hot_share": 0.0385,
+      "hot_partition_vs_mean": 1.89,
+      "hot_partition_eps": 78.6
+    },
+    {
+      "source": "Card authorizations",
+      "key": "card_token",
+      "burst_need": 1.4,
+      "partitions": 12
+    },
+    {
+      "source": "Traffic sensors",
+      "key": "store_id",
+      "burst_need": 0.4,
+      "partitions": 12,
+      "hot_share": 0.0385,
+      "hot_partition_vs_mean": 1.42,
+      "hot_partition_eps": 23.7
+    },
+    {
+      "source": "Workforce",
+      "key": "store_id",
+      "burst_need": 0.05,
+      "partitions": 6,
+      "hot_share": 0.0385,
+      "hot_partition_vs_mean": 1.19,
+      "hot_partition_eps": 4.7
+    },
+    {
+      "source": "Vendor feed",
+      "key": "store_id",
+      "burst_need": 0.4,
+      "partitions": 6,
+      "hot_share": 0.0385,
+      "hot_partition_vs_mean": 1.19,
+      "hot_partition_eps": 19.9
+    }
+  ],
+  "serial_fraction": {
+    "serial_s": 5.5,
+    "t1_s": 180.0,
+    "s": 0.031
+  },
+  "speedup": [
+    {
+      "cores": 1,
+      "amdahl": 1.0,
+      "amdahl_eff": 1.0,
+      "gustafson": 1.0,
+      "amdahl_limit": 33.3
+    },
+    {
+      "cores": 2,
+      "amdahl": 1.94,
+      "amdahl_eff": 0.971,
+      "gustafson": 1.97,
+      "amdahl_limit": 33.3
+    },
+    {
+      "cores": 4,
+      "amdahl": 3.67,
+      "amdahl_eff": 0.917,
+      "gustafson": 3.91,
+      "amdahl_limit": 33.3
+    },
+    {
+      "cores": 8,
+      "amdahl": 6.61,
+      "amdahl_eff": 0.826,
+      "gustafson": 7.79,
+      "amdahl_limit": 33.3
+    },
+    {
+      "cores": 16,
+      "amdahl": 11.03,
+      "amdahl_eff": 0.69,
+      "gustafson": 15.55,
+      "amdahl_limit": 33.3
+    },
+    {
+      "cores": 32,
+      "amdahl": 16.58,
+      "amdahl_eff": 0.518,
+      "gustafson": 31.07,
+      "amdahl_limit": 33.3
+    },
+    {
+      "cores": 64,
+      "amdahl": 22.15,
+      "amdahl_eff": 0.346,
+      "gustafson": 62.11,
+      "amdahl_limit": 33.3
+    }
+  ],
+  "alt_pos": {
+    "note": "ALT reading: 4 KB per *line item* -> 32 KB per sale",
+    "burst_mb_s": 32.0,
+    "tb_year_realistic_raw": 32.87808
+  },
+  "gold_rows_per_day": 28000,
+  "gold_rows_90d": 2520000
+}

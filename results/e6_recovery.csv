@@ -1,0 +1,2 @@
+cores,rate,outage_s,end_offset_s,source_values,inflight_batch_id,inflight_replay_rows,restart_to_replay_done_s,replay_batch_s,backlog_rows,backlog_batch_s,restart_to_backlog_done_s,kill_to_caught_up_s,restart_to_caught_up_s,gold_txn,expected_txn,gold_amount,expected_amount,duplicate_gold_keys,exactly_once
+4,2000,30.0,145,290000,14,4000,14.7,8.28,92000,4.02,18.8,53.7,23.6,281301,281301,47168899.77,47168899.77,0,True

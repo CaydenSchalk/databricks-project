@@ -1,0 +1,28 @@
+{
+  "noop_c2": {
+    "max_rate_keeps_up": 20000,
+    "max_rate_meets_5s_slo": 20000
+  },
+  "noop_c4": {
+    "max_rate_keeps_up": 40000,
+    "max_rate_meets_5s_slo": 40000
+  },
+  "noop_c8": {
+    "max_rate_keeps_up": 80000,
+    "max_rate_meets_5s_slo": 80000
+  },
+  "merge_c2": {
+    "max_rate_keeps_up": 40000,
+    "max_rate_meets_5s_slo": 0
+  },
+  "merge_c4": {
+    "max_rate_keeps_up": 40000,
+    "max_rate_meets_5s_slo": 40000
+  },
+  "merge_c8": {
+    "max_rate_keeps_up": 80000,
+    "max_rate_meets_5s_slo": 40000
+  },
+  "pos_burst_eps": 1000.0,
+  "all_sources_burst_eps": 2023.8095238095239
+}

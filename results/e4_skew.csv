@@ -1,0 +1,25 @@
+dataset,variant,trial,cores,shuffle_partitions,salts,skew_threshold,skew_factor,wall_s,stage,stage_tasks,stage_shuffle_read_mb,max_task_ms,median_task_ms,max_over_median,total_tasks,loadavg_before,timestamp
+main_10m,baseline,1,8,200,0,2MB,3,1.954,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,78.7,198.0,32.0,6.19,410,8.14,2026-11-28T22:53:28
+main_10m,baseline,2,8,200,0,2MB,3,1.554,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,78.7,183.0,28.0,6.54,410,8.53,2026-11-28T22:53:31
+main_10m,baseline,3,8,200,0,2MB,3,1.453,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,78.7,172.0,26.0,6.62,410,8.24,2026-11-28T22:53:33
+main_10m,aqe,1,8,200,0,2MB,3,1.051,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,49,78.7,130.0,88.0,1.48,60,8.24,2026-11-28T22:53:37
+main_10m,aqe,2,8,200,0,2MB,3,0.986,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,49,78.7,142.0,89.0,1.6,60,8.62,2026-11-28T22:53:39
+main_10m,aqe,3,8,200,0,2MB,3,1.016,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,49,78.7,159.0,86.0,1.85,60,8.62,2026-11-28T22:53:41
+main_10m,salted,1,8,200,16,2MB,3,1.726,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,116.7,76.0,34.0,2.24,417,8.01,2026-11-28T22:53:47
+main_10m,salted,2,8,200,16,2MB,3,1.653,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,116.7,66.0,33.0,2.0,417,7.37,2026-11-28T22:53:49
+main_10m,salted,3,8,200,16,2MB,3,1.676,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,116.7,67.0,34.0,1.97,417,7.37,2026-11-28T22:53:52
+main_10m,broadcast,1,8,200,0,2MB,3,0.547,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,0.0,3.0,0.0,3.0,210,7.42,2026-11-28T22:53:55
+main_10m,broadcast,2,8,200,0,2MB,3,0.512,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,0.0,4.0,0.0,4.0,210,7.42,2026-11-28T22:53:56
+main_10m,broadcast,3,8,200,0,2MB,3,0.539,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,0.0,3.0,0.0,3.0,210,6.99,2026-11-28T22:53:58
+noskew_10m,baseline,1,8,200,0,2MB,3,1.13,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,79.3,68.0,23.0,2.96,410,6.99,2026-11-28T22:54:01
+noskew_10m,baseline,2,8,200,0,2MB,3,1.216,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,79.3,67.0,24.0,2.79,410,6.51,2026-11-28T22:54:04
+noskew_10m,baseline,3,8,200,0,2MB,3,1.144,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,79.3,54.0,23.0,2.35,410,6.51,2026-11-28T22:54:06
+noskew_10m,aqe,1,8,200,0,2MB,3,0.918,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,47,79.3,106.0,85.0,1.25,58,5.99,2026-11-28T22:54:09
+noskew_10m,aqe,2,8,200,0,2MB,3,0.953,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,47,79.3,121.0,85.0,1.42,58,5.99,2026-11-28T22:54:11
+noskew_10m,aqe,3,8,200,0,2MB,3,0.963,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,47,79.3,110.0,86.0,1.28,58,5.59,2026-11-28T22:54:13
+noskew_10m,salted,1,8,200,16,2MB,3,1.636,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,117.4,64.0,34.0,1.88,417,5.59,2026-11-28T22:54:18
+noskew_10m,salted,2,8,200,16,2MB,3,1.646,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,117.4,67.0,34.0,1.97,417,6.02,2026-11-28T22:54:21
+noskew_10m,salted,3,8,200,16,2MB,3,1.686,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,117.4,76.0,35.0,2.17,417,6.02,2026-11-28T22:54:24
+noskew_10m,broadcast,1,8,200,0,2MB,3,0.519,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,0.0,3.0,0.0,3.0,210,5.7,2026-11-28T22:54:26
+noskew_10m,broadcast,2,8,200,0,2MB,3,0.515,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,0.0,4.0,0.0,4.0,210,5.48,2026-11-28T22:54:28
+noskew_10m,broadcast,3,8,200,0,2MB,3,0.526,collect at /home/cayden/PycharmProjects/DatabricksParallelFinal/shopfast/metrics,200,0.0,3.0,0.0,3.0,210,5.48,2026-11-28T22:54:29

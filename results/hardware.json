@@ -1,0 +1,8 @@
+{
+  "cpu": "Intel(R) Core(TM) i9-14900K",
+  "logical_cpus": 32,
+  "mem_gb": 46.8,
+  "os": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+  "python": "3.12.16",
+  "pinned_cpus": "16-31"
+}
